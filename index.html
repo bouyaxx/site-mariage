@@ -26,6 +26,17 @@ body{background:var(--creme);color:var(--encre);font-family:var(--sans);font-wei
 a{color:inherit}
 img{max-width:100%}
 
+/* ACCES */
+#acces{display:none}
+.verrou body{overflow:hidden}
+.verrou #acces{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:var(--creme);padding:24px;text-align:center}
+.acces-in{max-width:360px;width:100%}
+.acces-in .monogramme{display:block;font-size:44px;margin-bottom:6px}
+.acces-in .date{font-size:14px;letter-spacing:.3em;color:var(--orange);margin-bottom:34px}
+.acces-in input{text-align:center;letter-spacing:.2em;margin-bottom:22px}
+.acces-in .btn{width:100%}
+.acces-err{color:var(--orange);font-size:13px;min-height:20px;margin-top:12px}
+
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(248,242,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.scrolled{border-color:var(--ligne)}
@@ -140,7 +151,7 @@ h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,54px);text-
 form{max-width:580px;margin:0 auto}
 .champ{margin-bottom:26px}
 label,.legende{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--ligne);background:transparent;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--encre);outline:none;transition:border-color .2s;border-radius:0}
+input[type=text],input[type=email],input[type=tel],input[type=password],select,textarea{width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--ligne);background:transparent;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--encre);outline:none;transition:border-color .2s;border-radius:0}
 input:focus,select:focus,textarea:focus{border-color:var(--orange)}
 textarea{resize:vertical;min-height:90px}
 .choix{display:flex;flex-wrap:wrap;gap:10px}
@@ -238,8 +249,22 @@ footer a{color:var(--orange-clair)}
 }
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<script>
+(function(){try{if(localStorage.getItem('jp_acces')==='44bf6863c8de3801f852be7f00ab9e8e422f16904597fe9dfc05e19d116b14b9')return;}catch(e){}document.documentElement.classList.add('verrou');})();
+</script>
 </head>
 <body>
+<div id="acces" role="dialog" aria-label="Accès au site">
+  <form class="acces-in" id="form-acces" autocomplete="off">
+    <span class="monogramme">J <span>&amp;</span> P</span>
+    <p class="date">10 · 07 · 2027</p>
+    <label for="mdp">Mot de passe</label>
+    <input type="password" id="mdp" autocomplete="current-password" required>
+    <button type="submit" class="btn plein">Entrer</button>
+    <p class="acces-err" id="acces-err"></p>
+  </form>
+</div>
+
 
 <nav id="nav">
   <div class="nav-in">
@@ -609,6 +634,27 @@ footer a{color:var(--orange-clair)}
 </footer>
 
 <script>
+// Accès par mot de passe
+(function(){
+  var H='44bf6863c8de3801f852be7f00ab9e8e422f16904597fe9dfc05e19d116b14b9';
+  var f=document.getElementById('form-acces');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=document.getElementById('mdp').value.trim().toUpperCase();
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){
+      var hex=Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');
+      if(hex===H){
+        try{localStorage.setItem('jp_acces',H);}catch(err){}
+        document.documentElement.classList.remove('verrou');
+      }else{
+        document.getElementById('acces-err').textContent='Mot de passe incorrect';
+      }
+    });
+  });
+  if(document.documentElement.classList.contains('verrou'))document.getElementById('mdp').focus();
+})();
+
 // Compte à rebours (messe 15h30 heure de Paris)
 (function(){
   var cible=new Date('2027-07-10T15:30:00+02:00').getTime();
