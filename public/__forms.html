@@ -1,0 +1,121 @@
+<!doctype html><meta charset="utf-8"><title>forms</title><meta name="robots" content="noindex">
+<form name="rsvp" method="POST" data-netlify="true" netlify-honeypot="piege" id="form-rsvp" autocomplete="on">
+      <input type="hidden" name="form-name" value="rsvp">
+      <p style="display:none"><label>Ne pas remplir <input name="piege"></label></p>
+
+      <div class="deux">
+        <div class="champ"><label for="prenom">Prénom *</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
+        <div class="champ"><label for="nom">Nom *</label><input type="text" id="nom" name="nom" autocomplete="family-name" required></div>
+      </div>
+
+      <div class="champ adresse-wrap">
+        <label for="adresse">Adresse *</label>
+        <input type="text" id="adresse" name="adresse" autocomplete="off" placeholder="Commencez à taper votre adresse…" required>
+        <ul class="suggestions" id="suggestions" role="listbox"></ul>
+      </div>
+
+      <div class="champ">
+        <span class="legende">Vous serez présent·e au *</span>
+        <div class="choix moments"><label><input type="checkbox" name="invite_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="invite_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="invite_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="invite_brunch" value="Oui"> Brunch</label></div>
+        <p class="aide">Cochez tous les moments auxquels vous participerez.</p>
+      </div>
+
+      <div class="champ">
+        <span class="legende">Accompagnant·es</span>
+        <div class="acc-liste" id="acc-liste">
+          <div class="acc-ligne" data-type="adulte" hidden>
+            <span class="acc-tag">Adulte</span>
+            <input type="text" name="adulte_1_prenom" placeholder="Prénom" aria-label="Prénom adulte 1">
+            <input type="text" name="adulte_1_nom" placeholder="Nom" aria-label="Nom adulte 1">
+            <div class="choix moments"><label><input type="checkbox" name="adulte_1_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="adulte_1_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="adulte_1_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="adulte_1_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="adulte" hidden>
+            <span class="acc-tag">Adulte</span>
+            <input type="text" name="adulte_2_prenom" placeholder="Prénom" aria-label="Prénom adulte 2">
+            <input type="text" name="adulte_2_nom" placeholder="Nom" aria-label="Nom adulte 2">
+            <div class="choix moments"><label><input type="checkbox" name="adulte_2_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="adulte_2_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="adulte_2_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="adulte_2_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="adulte" hidden>
+            <span class="acc-tag">Adulte</span>
+            <input type="text" name="adulte_3_prenom" placeholder="Prénom" aria-label="Prénom adulte 3">
+            <input type="text" name="adulte_3_nom" placeholder="Nom" aria-label="Nom adulte 3">
+            <div class="choix moments"><label><input type="checkbox" name="adulte_3_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="adulte_3_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="adulte_3_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="adulte_3_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="adulte" hidden>
+            <span class="acc-tag">Adulte</span>
+            <input type="text" name="adulte_4_prenom" placeholder="Prénom" aria-label="Prénom adulte 4">
+            <input type="text" name="adulte_4_nom" placeholder="Nom" aria-label="Nom adulte 4">
+            <div class="choix moments"><label><input type="checkbox" name="adulte_4_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="adulte_4_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="adulte_4_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="adulte_4_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="adulte" hidden>
+            <span class="acc-tag">Adulte</span>
+            <input type="text" name="adulte_5_prenom" placeholder="Prénom" aria-label="Prénom adulte 5">
+            <input type="text" name="adulte_5_nom" placeholder="Nom" aria-label="Nom adulte 5">
+            <div class="choix moments"><label><input type="checkbox" name="adulte_5_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="adulte_5_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="adulte_5_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="adulte_5_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="adulte" hidden>
+            <span class="acc-tag">Adulte</span>
+            <input type="text" name="adulte_6_prenom" placeholder="Prénom" aria-label="Prénom adulte 6">
+            <input type="text" name="adulte_6_nom" placeholder="Nom" aria-label="Nom adulte 6">
+            <div class="choix moments"><label><input type="checkbox" name="adulte_6_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="adulte_6_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="adulte_6_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="adulte_6_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="enfant" hidden>
+            <span class="acc-tag">Enfant</span>
+            <input type="text" name="enfant_1_prenom" placeholder="Prénom" aria-label="Prénom enfant 1">
+            <input type="text" name="enfant_1_nom" placeholder="Nom" aria-label="Nom enfant 1">
+            <div class="choix moments"><label><input type="checkbox" name="enfant_1_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="enfant_1_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="enfant_1_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="enfant_1_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="enfant" hidden>
+            <span class="acc-tag">Enfant</span>
+            <input type="text" name="enfant_2_prenom" placeholder="Prénom" aria-label="Prénom enfant 2">
+            <input type="text" name="enfant_2_nom" placeholder="Nom" aria-label="Nom enfant 2">
+            <div class="choix moments"><label><input type="checkbox" name="enfant_2_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="enfant_2_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="enfant_2_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="enfant_2_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="enfant" hidden>
+            <span class="acc-tag">Enfant</span>
+            <input type="text" name="enfant_3_prenom" placeholder="Prénom" aria-label="Prénom enfant 3">
+            <input type="text" name="enfant_3_nom" placeholder="Nom" aria-label="Nom enfant 3">
+            <div class="choix moments"><label><input type="checkbox" name="enfant_3_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="enfant_3_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="enfant_3_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="enfant_3_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="enfant" hidden>
+            <span class="acc-tag">Enfant</span>
+            <input type="text" name="enfant_4_prenom" placeholder="Prénom" aria-label="Prénom enfant 4">
+            <input type="text" name="enfant_4_nom" placeholder="Nom" aria-label="Nom enfant 4">
+            <div class="choix moments"><label><input type="checkbox" name="enfant_4_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="enfant_4_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="enfant_4_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="enfant_4_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="enfant" hidden>
+            <span class="acc-tag">Enfant</span>
+            <input type="text" name="enfant_5_prenom" placeholder="Prénom" aria-label="Prénom enfant 5">
+            <input type="text" name="enfant_5_nom" placeholder="Nom" aria-label="Nom enfant 5">
+            <div class="choix moments"><label><input type="checkbox" name="enfant_5_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="enfant_5_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="enfant_5_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="enfant_5_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+          <div class="acc-ligne" data-type="enfant" hidden>
+            <span class="acc-tag">Enfant</span>
+            <input type="text" name="enfant_6_prenom" placeholder="Prénom" aria-label="Prénom enfant 6">
+            <input type="text" name="enfant_6_nom" placeholder="Nom" aria-label="Nom enfant 6">
+            <div class="choix moments"><label><input type="checkbox" name="enfant_6_cocktail" value="Oui"> Cocktail</label><label><input type="checkbox" name="enfant_6_diner" value="Oui"> Dîner</label><label><input type="checkbox" name="enfant_6_soiree" value="Oui"> Soirée</label><label><input type="checkbox" name="enfant_6_brunch" value="Oui"> Brunch</label></div>
+            <button type="button" class="acc-suppr" aria-label="Retirer">×</button>
+          </div>
+        </div>
+        <div class="acc-boutons">
+          <button type="button" class="acc-ajout" data-type="adulte">+ Ajouter 1 accompagnant adulte</button>
+          <button type="button" class="acc-ajout" data-type="enfant">+ Ajouter 1 accompagnant enfant</button>
+        </div>
+      </div>
+
+      <div class="champ"><label for="regime">Régime alimentaire / allergies</label><input type="text" id="regime" name="regime" placeholder="Végétarien, sans gluten…"></div>
+      <div class="champ"><label for="remarque">Autre remarque</label><textarea id="remarque" name="remarque"></textarea></div>
+
+      <div class="centre"><button type="submit" class="btn plein">Envoyer ma réponse</button></div>
+    </form>
