@@ -6,6 +6,8 @@ import type { Config, Context } from "@netlify/edge-functions";
 
 const PAGES: Record<string, string> = { "/": "index", "/index.html": "index", "/liste": "liste", "/liste.html": "liste" };
 const COOKIE = "jp_acces";
+// Passer à true quand la liste de mariage est prête
+const LISTE_OUVERTE = false;
 const enc = new TextEncoder();
 const b64 = (s: string) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -77,6 +79,7 @@ export default async (req: Request, _context: Context) => {
 
   const page = PAGES[url.pathname];
   if (!page) return;
+  if (page === "liste" && !LISTE_OUVERTE) return Response.redirect(new URL("/", url), 302);
   if (!egal(lireCookie(req, COOKIE), attendu)) return pageAcces(url.pathname + url.search, false);
 
   const r = await fetch(new URL(`/c/${page}.bin`, url));
